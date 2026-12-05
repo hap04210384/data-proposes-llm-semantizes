@@ -8,8 +8,8 @@ tagging, and conflict resolution — never numeric content. The supplied rule ba
 **hallucination-free by construction**.
 
 This repository is the experiment and reproduction package for the paper
-*Data Proposes, LLM Semantizes: Hallucination-Free Rule Supply for Neuro-Symbolic
-Systems*.
+*Data Proposes, LLM Semantizes: Provably Hallucination-Free Rule Supply for
+Neuro-Symbolic Systems*.
 It implements the controlled studies behind the paper's claims:
 
 | Exp. | Question | Script |
@@ -49,7 +49,7 @@ referenced by the experiment scripts (mostly `results/exp1/` and
 | chess | 3,196 tx × 75 items | FIMI repository, http://fimi.uantwerpen.be/data/chess.dat |
 | retail | 88,162 tx × 16,470 items | FIMI repository, http://fimi.uantwerpen.be/data/retail.dat |
 | kosarak | 990,002 tx × 41,270 items | FIMI repository, http://fimi.uantwerpen.be/data/kosarak.dat |
-| TCGA-BRCA (stripped) | 1,226 tx × 31,683 items | distributed (gzip) with the TensorFIM repository, https://github.com/hap04210384/TensorFIM — derived from the open TCGA cohort, with 28,977 ubiquitous core genes stripped by `drivers/prep_dataset.py` |
+| TCGA-BRCA (stripped) | 1,226 tx × 31,683 items | derived from the open TCGA breast-cancer cohort, with 28,977 ubiquitous core genes stripped by `drivers/prep_dataset.py`; readers can prepare the same file from public data |
 
 Rename the FIMI `.dat` files to `.txt` where a script expects `.txt`. TCGA
 items are anonymous gene IDs and carry no clinical or personal information.
@@ -57,7 +57,9 @@ items are anonymous gene IDs and carry no clinical or personal information.
 ## Results
 
 `results/` contains the summarized measurements behind every table and figure
-in the paper (timing medians, per-stage agreement, evaluation metrics). Raw LLM
+in the paper (timing medians, per-stage agreement, evaluation metrics). The main
+text carries Figs. 1–5; the per-stage and ranked measurements sit in Tables S-I
+–S-VIII and Figs. S-1–S-5 of the paper's Supplementary Material. Raw LLM
 call logs (every prompt, server-resolved model version, and timestamp of the
 roughly 1,350 API calls) are retained by the authors and are available on
 request.
